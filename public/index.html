@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evans Kioko — Graduation 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,500;1,700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & TOKENS ─────────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+
+:root {
+  --ink:      #120b03;
+  --ink-soft: #2d1a08;
+  --gold:     #c49a18;
+  --gold-lt:  #e8be3c;
+  --gold-bg:  #fdf4e0;
+  --gold-dim: rgba(196,154,24,.18);
+  --warm:     #fdf7ee;
+  --paper:    #fffdf8;
+  --rust:     #b5272e;
+  --muted:    #9a7d5a;
+  --line:     rgba(196,154,24,.22);
+  --shadow-s: 0 2px 12px rgba(18,11,3,.08);
+  --shadow-m: 0 8px 40px rgba(18,11,3,.12);
+  --shadow-l: 0 20px 72px rgba(18,11,3,.16);
+  --r:        10px;
+}
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--warm);
+  color: var(--ink-soft);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── UTILITY ────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.in { opacity:1; transform:translateY(0); }
+
+/* ── HEADER ─────────────────────────────────────────────── */
+header {
+  background: var(--ink);
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  border-bottom: 1px solid rgba(196,154,24,.15);
+}
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: .06em;
+  text-decoration: none;
+}
+nav { display:flex; gap:8px; }
+.nav-pill {
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.45);
+  text-decoration: none;
+  padding: 7px 16px;
+  border-radius: 40px;
+  transition: all .2s;
+}
+.nav-pill:hover  { color: var(--gold-lt); }
+.nav-pill.active { background: rgba(196,154,24,.14); color: var(--gold-lt); }
+
+/* ── HERO BAND ──────────────────────────────────────────── */
+.hero-band {
+  background: var(--ink);
+  padding: 72px 24px 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-band::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 20%, rgba(196,154,24,.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 15% 80%, rgba(181,39,46,.08) 0%, transparent 55%);
+}
+.dot-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(circle, rgba(196,154,24,.18) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: .4;
+}
+.hero-inner { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(196,154,24,.3);
+  padding: 7px 18px;
+  border-radius: 2px;
+  margin-bottom: 28px;
+  animation: riseIn .9s ease both;
+}
+.hero-tag-dash { width: 24px; height: 1.5px; background: var(--gold); border-radius: 2px; }
+
+.hero-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 8vw, 5.6rem);
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  animation: riseIn .9s .12s ease both;
+}
+.hero-name em {
+  display: block;
+  color: var(--gold-lt);
+  font-style: italic;
+  font-weight: 300;
+}
+.hero-degree {
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.35);
+  margin-top: 18px;
+  animation: riseIn .9s .24s ease both;
+}
+.hero-rule {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: center;
+  margin: 28px auto;
+  animation: riseIn .9s .34s ease both;
+}
+.hero-rule-line { height: 1px; width: 60px; background: rgba(196,154,24,.35); }
+.hero-rule-diamond {
+  width: 8px; height: 8px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+.hero-event {
+  font-size: .85rem;
+  color: rgba(255,255,255,.5);
+  line-height: 1.8;
+  animation: riseIn .9s .44s ease both;
+}
+.hero-event strong { color: rgba(255,255,255,.8); font-weight: 500; }
+.hero-ctas {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 36px;
+  animation: riseIn .9s .54s ease both;
+}
+
+@keyframes riseIn {
+  from { opacity:0; transform:translateY(24px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ── BUTTONS ────────────────────────────────────────────── */
+.btn {
+  font-family: 'Jost', sans-serif;
+  font-weight: 600;
+  font-size: .78rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 13px 30px;
+  border-radius: 3px;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  transition: all .25s;
+}
+.btn svg { width:16px; height:16px; stroke:currentColor; fill:none; flex-shrink:0; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold) 0%, #b08010 100%);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(196,154,24,.4);
+}
+.btn-gold:hover { transform:translateY(-3px); box-shadow:0 10px 32px rgba(196,154,24,.5); }
+.btn-outline {
+  background: transparent;
+  color: rgba(255,255,255,.65);
+  border: 1.5px solid rgba(255,255,255,.2);
+}
+.btn-outline:hover { border-color:var(--gold); color:var(--gold-lt); transform:translateY(-3px); }
+.btn-rust {
+  background: linear-gradient(135deg, var(--rust) 0%, #8f1d23 100%);
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(181,39,46,.35);
+}
+.btn-rust:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(181,39,46,.45); }
+.btn-soft {
+  background: var(--gold-bg);
+  color: var(--gold);
+  border: 1.5px solid var(--line);
+}
+.btn-soft:hover { background:#fff; border-color:var(--gold); transform:translateY(-2px); }
+.btn:disabled { opacity:.55; cursor:not-allowed; transform:none !important; }
+
+/* ── SECTION SHARED ─────────────────────────────────────── */
+.section { padding: 88px 24px; }
+.section-inner { max-width: 1040px; margin: 0 auto; }
+.section-head { text-align: center; margin-bottom: 60px; }
+.eyebrow {
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--rust);
+  display: block;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.section-title em { color: var(--gold); font-style: italic; }
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 16px;
+}
+.orn-line { height: 1.5px; width: 44px; background: var(--gold); border-radius: 2px; }
+.orn-diamond { width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); flex-shrink:0; }
+
+/* ── PROGRAMME SECTION ──────────────────────────────────── */
+#programme { background: var(--paper); }
+
+.prog-layout {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 48px;
+  align-items: start;
+}
+
+/* Schedule list */
+.prog-list { display: flex; flex-direction: column; gap: 0; }
+.prog-block { margin-bottom: 28px; }
+.prog-block-title {
+  font-size: .64rem;
+  font-weight: 700;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--rust);
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--line);
+  margin-bottom: 0;
+}
+.prog-item {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 0 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(196,154,24,.1);
+  align-items: start;
+}
+.prog-item:last-child { border-bottom: none; }
+.prog-time {
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--gold);
+  font-family: 'Jost', sans-serif;
+  letter-spacing: .04em;
+  padding-top: 2px;
+}
+.prog-event-name {
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.prog-event-desc {
+  font-size: .82rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* Download card */
+.download-card {
+  background: var(--ink);
+  border-radius: 16px;
+  padding: 40px 36px;
+  position: sticky;
+  top: 88px;
+  box-shadow: var(--shadow-l);
+  overflow: hidden;
+}
+.download-card::before {
+  content:'';
+  position:absolute;
+  top:-60px; right:-60px;
+  width:200px; height:200px;
+  border-radius:50%;
+  background: radial-gradient(circle, rgba(196,154,24,.18) 0%, transparent 65%);
+  pointer-events:none;
+}
+.dl-icon {
+  width: 60px; height: 60px;
+  background: linear-gradient(135deg, var(--gold) 0%, #b08010 100%);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+  box-shadow: 0 6px 20px rgba(196,154,24,.4);
+}
+.dl-icon svg { width:28px; height:28px; stroke:#fff; stroke-width:1.8; fill:none; }
+.dl-label {
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: rgba(196,154,24,.7);
+  margin-bottom: 8px;
+  display: block;
+}
+.dl-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.dl-desc {
+  font-size: .84rem;
+  color: rgba(255,255,255,.4);
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+.dl-meta {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(196,154,24,.18);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 24px;
+}
+.dl-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: .78rem;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  gap: 12px;
+}
+.dl-meta-row:last-child { border-bottom:none; }
+.dl-meta-key { color: rgba(255,255,255,.3); font-size:.72rem; letter-spacing:.06em; white-space:nowrap; }
+.dl-meta-val { color: rgba(255,255,255,.75); font-weight:500; text-align:right; }
+.dl-btn-wrap { display:flex; flex-direction:column; gap:10px; }
+.dl-note {
+  font-size: .68rem;
+  color: rgba(255,255,255,.22);
+  text-align: center;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+/* ── MESSAGES SECTION ───────────────────────────────────── */
+#messages { background: var(--warm); border-top: 1px solid var(--line); }
+
+.msg-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+/* Wall */
+.msg-wall-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.msg-count {
+  font-size: .72rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: .1em;
+}
+.msg-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 640px;
+  overflow-y: auto;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.msg-scroll::-webkit-scrollbar { width: 4px; }
+.msg-scroll::-webkit-scrollbar-thumb { background: var(--line); border-radius:4px; }
+
+.msg-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-s);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .5s ease, transform .5s ease, box-shadow .25s;
+}
+.msg-card.in { opacity:1; transform:translateY(0); }
+.msg-card:hover { box-shadow: var(--shadow-m); }
+.msg-card-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  line-height: 1.75;
+  margin-bottom: 16px;
+}
+.msg-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.msg-card-from {
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.msg-card-rel {
+  font-size: .65rem;
+  color: var(--muted);
+  letter-spacing: .06em;
+}
+.msg-card-date {
+  font-size: .62rem;
+  color: rgba(154,125,90,.5);
+}
+.msg-empty {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--muted);
+  font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  background: var(--paper);
+  border: 1px dashed var(--line);
+  border-radius: var(--r);
+}
+
+/* Form panel */
+.msg-form-panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: var(--shadow-m);
+  position: sticky;
+  top: 88px;
+}
+.form-panel-eyebrow {
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 10px;
+  display: block;
+}
+.form-panel-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+.form-panel-title em { color:var(--gold); font-style:italic; }
+.form-panel-sub {
+  font-size: .84rem;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+.form-grid { display:flex; flex-direction:column; gap:18px; }
+.form-row  { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.fg { display:flex; flex-direction:column; gap:7px; }
+.fg label {
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.fg input, .fg textarea {
+  background: var(--warm);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink-soft);
+  font-family: 'Jost', sans-serif;
+  font-size: .9rem;
+  padding: 12px 15px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+  -webkit-appearance: none;
+}
+.fg input::placeholder, .fg textarea::placeholder { color: rgba(154,125,90,.4); }
+.fg input:focus, .fg textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(196,154,24,.1);
+}
+.fg textarea { resize:vertical; min-height:100px; }
+
+.form-error {
+  font-size: .8rem;
+  color: var(--rust);
+  background: rgba(181,39,46,.06);
+  border: 1px solid rgba(181,39,46,.2);
+  border-radius: 6px;
+  padding: 10px 14px;
+  display: none;
+}
+.form-error.show { display:block; }
+
+.form-success {
+  text-align: center;
+  padding: 32px 20px;
+  display: none;
+}
+.form-success-star {
+  width: 52px; height: 52px;
+  background: linear-gradient(135deg, var(--gold), #e05c3a);
+  clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  margin: 0 auto 16px;
+}
+.form-success h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.form-success p { font-size: .85rem; color: var(--muted); line-height: 1.65; }
+.form-success-more {
+  margin-top: 20px;
+  font-size: .78rem;
+  color: var(--gold);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ── FOOTER ─────────────────────────────────────────────── */
+footer {
+  background: var(--ink);
+  padding: 48px 24px;
+  text-align: center;
+  border-top: 1px solid rgba(196,154,24,.12);
+}
+.footer-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: .04em;
+  margin-bottom: 6px;
+}
+.footer-rule { width:40px; height:1.5px; background:rgba(196,154,24,.3); margin:14px auto; border-radius:2px; }
+.footer-sub {
+  font-size: .7rem;
+  font-weight: 400;
+  letter-spacing: .12em;
+  color: rgba(255,255,255,.2);
+  line-height: 1.8;
+}
+
+/* ── TOAST ──────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  z-index: 9000;
+  background: var(--ink);
+  color: var(--gold-lt);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  padding: 12px 20px;
+  border-radius: 6px;
+  border: 1px solid rgba(196,154,24,.3);
+  box-shadow: var(--shadow-l);
+  transform: translateY(64px);
+  opacity: 0;
+  transition: all .3s;
+  pointer-events: none;
+}
+.toast.show { transform:translateY(0); opacity:1; }
+
+/* ── RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width: 960px) {
+  header { padding: 0 20px; }
+  .prog-layout  { grid-template-columns: 1fr; }
+  .download-card { position:static; }
+  .msg-layout   { grid-template-columns: 1fr; }
+  .msg-form-panel { position:static; }
+  .msg-scroll   { max-height:480px; }
+}
+@media (max-width: 600px) {
+  .section { padding: 64px 20px; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero-band { padding: 56px 20px 64px; }
+  .msg-form-panel { padding: 28px 20px; }
+  .download-card  { padding: 30px 24px; }
+  nav .nav-pill:not(.active) { display:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">Evans Kioko &middot; 2026</a>
+  <nav>
+    <a href="#programme" class="nav-pill">Programme</a>
+    <a href="#messages"  class="nav-pill">Messages</a>
+  </nav>
+</header>
+
+<!-- HERO BAND -->
+<div class="hero-band">
+  <div class="dot-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">
+      <span class="hero-tag-dash"></span>
+      Graduation Celebration 2026
+      <span class="hero-tag-dash"></span>
+    </div>
+    <h1 class="hero-name">
+      Engineer
+      <em>Evans Kioko</em>
+    </h1>
+    <p class="hero-degree">Bachelor of Technology in Civil Engineering</p>
+    <div class="hero-rule">
+      <span class="hero-rule-line"></span>
+      <span class="hero-rule-diamond"></span>
+      <span class="hero-rule-line"></span>
+    </div>
+    <p class="hero-event">
+      <strong>Friday, 3rd April 2026</strong> &nbsp;&middot;&nbsp;
+      <strong>11:00 AM &ndash; 3:00 PM</strong> &nbsp;&middot;&nbsp;
+      Benuru Group of Schools, Mlolongo
+    </p>
+    <div class="hero-ctas">
+      <a href="#programme" class="btn btn-gold">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        View Programme
+      </a>
+      <a href="#messages" class="btn btn-outline">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Leave a Message
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PROGRAMME ════════════════════════════ -->
+<section class="section" id="programme">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <span class="eyebrow">Party Programme</span>
+      <h2 class="section-title">The Day's <em>Schedule</em></h2>
+      <div class="ornament">
+        <span class="orn-line"></span>
+        <span class="orn-diamond"></span>
+        <span class="orn-line"></span>
+      </div>
+    </div>
+
+    <div class="prog-layout">
+      <!-- Schedule list -->
+      <div class="prog-list reveal">
+
+        <div class="prog-block">
+          <div class="prog-block-title">Arrival &amp; Welcome</div>
+          <div class="prog-item">
+            <span class="prog-time">11:00 AM</span>
+            <div><div class="prog-event-name">Guest Arrival &amp; Registration</div><div class="prog-event-desc">Guests arrive at Benuru Group of Schools. Registration desk open. Welcome drinks served.</div></div>
+          </div>
+          <div class="prog-item">
+            <span class="prog-time">11:15 AM</span>
+            <div><div class="prog-event-name">Photography &amp; Mingling</div><div class="prog-event-desc">Informal photos on the grounds. Meet and greet with family and friends of the graduate.</div></div>
+          </div>
+          <div class="prog-item">
+            <span class="prog-time">11:30 AM</span>
+            <div><div class="prog-event-name">Welcome Address</div><div class="prog-event-desc">Opening words from the host family. A special welcome to all guests who have joined us.</div></div>
+          </div>
+        </div>
+
+        <div class="prog-block">
+          <div class="prog-block-title">The Main Celebration</div>
+          <div class="prog-item">
+            <span class="prog-time">11:45 AM</span>
+            <div><div class="prog-event-name">Graduation Tribute Slideshow</div><div class="prog-event-desc">A visual journey through Evans' four years — from first day on campus to graduation.</div></div>
+          </div>
+          <div class="prog-item">
+            <span class="prog-time">12:00 PM</span>
+            <div><div class="prog-event-name">Speeches &amp; Champagne Toast</div><div class="prog-event-desc">Heartfelt words from family, friends, and mentors. A champagne toast to the new Engineer.</div></div>
+          </div>
+          <div class="prog-item">
+            <span class="prog-time">12:30 PM</span>
+            <div><div class="prog-event-name">Cake Cutting Ceremony</div><div class="prog-event-desc">Evans cuts the graduation cake, followed by group photographs with immediate family.</div></div>
+          </div>
+          <div class="prog-item">
+            <span class="prog-time">12:45 PM</span>
+            <div><div class="prog-event-name">Luncheon Served</div><div class="prog-event-desc">Sit-down meal for all guests. Full menu at the tables. Drinks and refreshments available.</div></div>
+          </div>
+        </div>
+
+        <div class="prog-block">
+          <div class="prog-block-title">Afternoon Festivities</div>
+          <div class="prog-item">
+            <span class="prog-time">1:30 PM</span>
+            <div><div class="prog-event-name">Entertainment &amp; Games</div><div class="prog-event-desc">Music, group activities, and a photo booth for guests of all ages throughout the afternoon.</div></div>
+          </div>
+          <div class="prog-item">
+            <span class="prog-time">2:00 PM</span>
+            <div><div class="prog-event-name">Guest Memory Session</div><div class="prog-event-desc">Guests invited to record video messages and sign the memory guestbook for Evans.</div></div>
+          </div>
+          <div class="prog-item">
+            <span class="prog-time">2:30 PM</span>
+            <div><div class="prog-event-name">Grand Group Photograph</div><div class="prog-event-desc">Full group photo session with the graduate. Final words of thanks from Evans to all guests.</div></div>
+          </div>
+          <div class="prog-item">
+            <span class="prog-time">3:00 PM</span>
+            <div><div class="prog-event-name">Celebration Ends</div><div class="prog-event-desc">Safe travels home — thank you for being part of this milestone. It means everything.</div></div>
+          </div>
+        </div>
+
+      </div><!-- /prog-list -->
+
+      <!-- Download card -->
+      <div class="reveal" style="transition-delay:.15s">
+        <div class="download-card">
+          <div class="dl-icon">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <span class="dl-label">Printable Document</span>
+          <div class="dl-title">Party Programme PDF</div>
+          <p class="dl-desc">Download the full programme to print and bring along, or share with guests who need a copy.</p>
+          <div class="dl-meta">
+            <div class="dl-meta-row"><span class="dl-meta-key">Event</span><span class="dl-meta-val">Evans Kioko Graduation</span></div>
+            <div class="dl-meta-row"><span class="dl-meta-key">Date</span><span class="dl-meta-val">Friday, 3rd April 2026</span></div>
+            <div class="dl-meta-row"><span class="dl-meta-key">Time</span><span class="dl-meta-val">11:00 AM &ndash; 3:00 PM</span></div>
+            <div class="dl-meta-row"><span class="dl-meta-key">Venue</span><span class="dl-meta-val">Benuru, Mlolongo</span></div>
+            <div class="dl-meta-row"><span class="dl-meta-key">Format</span><span class="dl-meta-val" id="dlFormat">PDF &middot; A4</span></div>
+          </div>
+          <div class="dl-btn-wrap">
+            <a id="dlBtn"
+               href="/schedule.pdf"
+               download="Evans_Kioko_Graduation_Programme.pdf"
+               class="btn btn-gold">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download Programme
+            </a>
+          </div>
+          <p class="dl-note">File opens in any PDF viewer. Print on A4 for best results.</p>
+        </div>
+      </div>
+
+    </div><!-- /prog-layout -->
+  </div>
+</section>
+
+<!-- ═══════════════ MESSAGES ═════════════════════════════ -->
+<section class="section" id="messages">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <span class="eyebrow">Words of Love</span>
+      <h2 class="section-title">Guest <em>Congratulations</em></h2>
+      <div class="ornament">
+        <span class="orn-line"></span>
+        <span class="orn-diamond"></span>
+        <span class="orn-line"></span>
+      </div>
+    </div>
+
+    <div class="msg-layout">
+
+      <!-- Wall -->
+      <div>
+        <div class="msg-wall-head">
+          <span class="eyebrow" style="margin-bottom:0;">Message Wall</span>
+          <span class="msg-count" id="msgCount">Loading...</span>
+        </div>
+        <div class="msg-scroll" id="msgWall">
+          <div class="msg-empty">Loading messages...</div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="reveal" style="transition-delay:.12s">
+        <div class="msg-form-panel">
+          <span class="form-panel-eyebrow">Leave a Note</span>
+          <h3 class="form-panel-title">Write to <em>Evans</em></h3>
+          <p class="form-panel-sub">Your message will appear on the wall and become a permanent part of this celebration. Say what is in your heart.</p>
+
+          <div id="msgFormWrap">
+            <div class="form-error" id="msgErr"></div>
+            <div class="form-grid">
+              <div class="form-row">
+                <div class="fg">
+                  <label for="mname">Your Name</label>
+                  <input id="mname" type="text" placeholder="Full name" />
+                </div>
+                <div class="fg">
+                  <label for="mrel">Relationship</label>
+                  <input id="mrel" type="text" placeholder="e.g. Friend, Uncle" />
+                </div>
+              </div>
+              <div class="fg">
+                <label for="mbody">Your Message</label>
+                <textarea id="mbody" placeholder="Share your congratulations, a favourite memory, or a wish for Evans' future..."></textarea>
+              </div>
+              <button class="btn btn-rust" id="msgSubmitBtn" onclick="submitMessage()">
+                <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                Send Message
+              </button>
+            </div>
+          </div>
+
+          <div class="form-success" id="msgSuccessBox">
+            <div class="form-success-star"></div>
+            <h3>Message Sent!</h3>
+            <p>Thank you. Your words now live on the wall and will mean the world to Evans.</p>
+            <div class="form-success-more" onclick="resetMsgForm()">Send another message</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Evans Kioko</div>
+  <div class="footer-rule"></div>
+  <div class="footer-sub">
+    B.Tech Civil Engineering &nbsp;&middot;&nbsp; Class of 2026<br>
+    Benuru Group of Schools, 620 Plaza, Old Mombasa Road, Mlolongo
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── SCROLL REVEAL ───────────────────────────────────────
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// ── TOAST ───────────────────────────────────────────────
+function toast(msg, dur = 3000) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), dur);
+}
+
+// ── NAV HIGHLIGHT ───────────────────────────────────────
+const secEls  = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-pill');
+const navObs  = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+      });
+    }
+  });
+}, { threshold: 0.4 });
+secEls.forEach(s => navObs.observe(s));
+
+// ── LOAD SCHEDULE URL ───────────────────────────────────
+async function loadSchedule() {
+  try {
+    const r = await fetch('/api/schedule');
+    const d = await r.json();
+    if (!d.ok || !d.url) return;
+    const btn = document.getElementById('dlBtn');
+    btn.href = d.url;
+    const ext = d.url.split('.').pop().toLowerCase();
+    const fmtMap = { pdf:'PDF · A4', doc:'Word DOC', docx:'Word DOCX' };
+    const fmtEl = document.getElementById('dlFormat');
+    if (fmtEl) fmtEl.textContent = fmtMap[ext] || ext.toUpperCase();
+    btn.download = `Evans_Kioko_Graduation_Programme.${ext}`;
+  } catch (_) { /* keep default /schedule.pdf */ }
+}
+
+// ── MESSAGES: LOAD ──────────────────────────────────────
+function fmtDate(str) {
+  if (!str) return '';
+  const d = new Date(str);
+  return d.toLocaleDateString('en-KE', { day:'numeric', month:'short', year:'numeric' });
+}
+
+function buildCard(m, prepend = false) {
+  const card = document.createElement('div');
+  card.className = 'msg-card';
+  card.dataset.id = m.id;
+  card.innerHTML = `
+    <p class="msg-card-quote">"${m.body}"</p>
+    <div class="msg-card-foot">
+      <div>
+        <div class="msg-card-from">${m.name}</div>
+        ${m.relationship ? `<div class="msg-card-rel">${m.relationship}</div>` : ''}
+      </div>
+      <div class="msg-card-date">${fmtDate(m.created_at)}</div>
+    </div>
+  `;
+  const wall = document.getElementById('msgWall');
+  if (prepend) wall.prepend(card);
+  else         wall.appendChild(card);
+  // animate in
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => card.classList.add('in'));
+  });
+  revealObs.observe(card);
+}
+
+async function loadMessages() {
+  const wall = document.getElementById('msgWall');
+  const countEl = document.getElementById('msgCount');
+  try {
+    const r = await fetch('/api/messages');
+    const d = await r.json();
+    wall.innerHTML = '';
+    if (!d.ok || !d.messages.length) {
+      wall.innerHTML = '<div class="msg-empty">Be the first to leave Evans a message.</div>';
+      countEl.textContent = '0 messages';
+      return;
+    }
+    d.messages.forEach(m => buildCard(m));
+    countEl.textContent = d.messages.length + ' message' + (d.messages.length !== 1 ? 's' : '');
+  } catch (_) {
+    wall.innerHTML = '<div class="msg-empty">Could not load messages right now.</div>';
+    countEl.textContent = '';
+  }
+}
+
+// ── MESSAGES: SUBMIT ────────────────────────────────────
+async function submitMessage() {
+  const btn   = document.getElementById('msgSubmitBtn');
+  const errEl = document.getElementById('msgErr');
+  errEl.classList.remove('show');
+
+  const body = document.getElementById('mbody').value.trim();
+  const name = document.getElementById('mname').value.trim();
+  const rel  = document.getElementById('mrel').value.trim();
+
+  if (!body || body.length < 4) {
+    errEl.textContent = 'Please write a message before sending.';
+    errEl.classList.add('show');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerHTML = `<svg viewBox="0 0 24 24" style="animation:spin .6s linear infinite"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg> Sending...`;
+
+  try {
+    const res = await fetch('/api/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name || 'A Well-Wisher', relationship: rel, body }),
+    });
+    const data = await res.json();
+
+    if (!data.ok) {
+      errEl.textContent = data.error || 'Could not send. Please try again.';
+      errEl.classList.add('show');
+      btn.disabled = false;
+      btn.innerHTML = `<svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send Message`;
+      return;
+    }
+
+    // Show on wall immediately
+    const wall = document.getElementById('msgWall');
+    const empty = wall.querySelector('.msg-empty');
+    if (empty) empty.remove();
+    buildCard({ ...data.message, created_at: new Date().toISOString() }, true);
+
+    // Update count
+    const countEl = document.getElementById('msgCount');
+    const cur = parseInt(countEl.textContent) || 0;
+    const next = cur + 1;
+    countEl.textContent = next + ' message' + (next !== 1 ? 's' : '');
+
+    // Scroll wall to top
+    document.getElementById('msgWall').scrollTop = 0;
+
+    // Show success panel
+    document.getElementById('msgFormWrap').style.display = 'none';
+    document.getElementById('msgSuccessBox').style.display = 'block';
+
+    toast('Message sent — thank you!');
+  } catch (_) {
+    errEl.textContent = 'Network error. Please check your connection and try again.';
+    errEl.classList.add('show');
+    btn.disabled = false;
+    btn.innerHTML = `<svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send Message`;
+  }
+}
+
+function resetMsgForm() {
+  document.getElementById('mname').value = '';
+  document.getElementById('mrel').value  = '';
+  document.getElementById('mbody').value = '';
+  document.getElementById('msgErr').classList.remove('show');
+  document.getElementById('msgFormWrap').style.display = 'block';
+  document.getElementById('msgSuccessBox').style.display = 'none';
+  const btn = document.getElementById('msgSubmitBtn');
+  btn.disabled = false;
+  btn.innerHTML = `<svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send Message`;
+}
+
+// ── SPINNER CSS (inline, for loading button) ─────────────
+const spinStyle = document.createElement('style');
+spinStyle.textContent = `@keyframes spin { to { transform: rotate(360deg); } }`;
+document.head.appendChild(spinStyle);
+
+// ── INIT ────────────────────────────────────────────────
+loadSchedule();
+loadMessages();
+</script>
+</body>
+</html>
